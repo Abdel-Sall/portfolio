@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serigne Abdou SALL | Stratège Hybride</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --emerald: #00D68F;
+            --emerald-glow: #00F5A0;
+            --forest: #1B4332;
+            --forest-deep: #0D2818;
+            --onyx: #0A0A0A;
+            --onyx-light: #141414;
+            --white: #FFFFFF;
+            --white-muted: rgba(255, 255, 255, 0.7);
+            --white-subtle: rgba(255, 255, 255, 0.4);
+            --gradient-main: linear-gradient(135deg, var(--emerald) 0%, var(--forest) 50%, var(--onyx) 100%);
+            --gradient-card: linear-gradient(145deg, rgba(27, 67, 50, 0.3) 0%, rgba(10, 10, 10, 0.8) 100%);
+            --gradient-btn: linear-gradient(90deg, var(--emerald) 0%, var(--forest) 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--onyx);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--onyx);
+            z-index: -2;
+        }
+
+        .bg-gradient::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 20%, rgba(0, 214, 143, 0.15) 0%, transparent 40%),
+                        radial-gradient(circle at 70% 80%, rgba(27, 67, 50, 0.2) 0%, transparent 40%);
+            animation: bgFloat 20s ease-in-out infinite;
+        }
+
+        @keyframes bgFloat {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(2%, 2%) rotate(1deg); }
+            66% { transform: translate(-1%, 1%) rotate(-1deg); }
+        }
+
+        /* Grid Pattern Overlay */
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(0, 214, 143, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 214, 143, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 214, 143, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 1rem 5%;
+            background: rgba(10, 10, 10, 0.95);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--gradient-btn);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--emerald);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--emerald);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 2px;
+            background: var(--white);
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 5% 80px;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(0, 214, 143, 0.1);
+            border: 1px solid rgba(0, 214, 143, 0.3);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--emerald);
+            margin-bottom: 2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(0, 214, 143, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(0, 214, 143, 0); }
+        }
+
+        .hero-badge i {
+            font-size: 0.7rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -2px;
+        }
+
+        .hero h1 .highlight {
+            background: var(--gradient-btn);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-block;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: var(--white-muted);
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--gradient-btn);
+            color: var(--white);
+            box-shadow: 0 10px 40px rgba(0, 214, 143, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(0, 214, 143, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--emerald);
+            color: var(--emerald);
+        }
+
+        .hero-image {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 400px;
+            height: 500px;
+            border-radius: 20px;
+            overflow: hidden;
+            animation: fadeInRight 1s ease 0.3s both;
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateY(-50%) translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(-50%) translateX(0);
+            }
+        }
+
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gradient-card);
+            z-index: 1;
+        }
+
+        .hero-image-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--forest) 0%, var(--onyx) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero-image-placeholder i {
+            font-size: 5rem;
+            color: var(--emerald);
+            opacity: 0.5;
+            margin-bottom: 1rem;
+        }
+
+        .hero-image-placeholder span {
+            color: var(--white-subtle);
+            font-size: 0.9rem;
+        }
+
+        .hero-image-frame {
+            position: absolute;
+            inset: -2px;
+            border-radius: 22px;
+            background: var(--gradient-btn);
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: flex;
+            gap: 3rem;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: left;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--gradient-btn);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--white-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 5%;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(0, 214, 143, 0.1);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--emerald);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--white-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Project Cards */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background: var(--gradient-card);
+            border-radius: 24px;
+            padding: 2.5rem;
+            border: 1px solid rgba(0, 214, 143, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-btn);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 214, 143, 0.3);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .project-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .project-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(0, 214, 143, 0.1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-icon i {
+            font-size: 1.5rem;
+            color: var(--emerald);
+        }
+
+        .project-company {
+            font-size: 0.8rem;
+            color: var(--emerald);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .project-role {
+            display: inline-block;
+            padding: 6px 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: var(--white-muted);
+            margin-bottom: 1rem;
+        }
+
+        .project-description {
+            color: var(--white-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .project-metrics {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .metric {
+            text-align: left;
+        }
+
+        .metric-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--emerald);
+        }
+
+        .metric-label {
+            font-size: 0.75rem;
+            color: var(--white-subtle);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-voir-plus {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: transparent;
+            border: 1px solid rgba(0, 214, 143, 0.5);
+            border-radius: 50px;
+            color: var(--emerald);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-voir-plus:hover {
+            background: var(--emerald);
+            color: var(--onyx);
+            border-color: var(--emerald);
+        }
+
+        .btn-voir-plus i {
+            transition: transform 0.3s ease;
+        }
+
+        .btn-voir-plus:hover i {
+            transform: translateX(5px);
+        }
+
+        /* Featured Project */
+        .featured-project {
+            grid-column: span 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .featured-visual {
+            background: linear-gradient(135deg, rgba(0, 214, 143, 0.2) 0%, rgba(27, 67, 50, 0.3) 100%);
+            border-radius: 20px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .featured-visual::before {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: var(--emerald);
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+        }
+
+        .featured-visual i {
+            font-size: 5rem;
+            color: var(--emerald);
+            opacity: 0.8;
+            z-index: 1;
+        }
+
+        /* Growth Section */
+        .growth-section {
+            background: linear-gradient(180deg, transparent 0%, rgba(0, 214, 143, 0.03) 50%, transparent 100%);
+        }
+
+        .growth-highlight {
+            text-align: center;
+            padding: 4rem;
+            background: var(--gradient-card);
+            border-radius: 30px;
+            border: 1px solid rgba(0, 214, 143, 0.2);
+            max-width: 900px;
+            margin: 0 auto 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .growth-highlight::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            background: var(--emerald);
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.15;
+        }
+
+        .growth-number {
+            font-size: clamp(4rem, 10vw, 8rem);
+            font-weight: 900;
+            background: var(--gradient-btn);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .growth-label {
+            font-size: 1.5rem;
+            color: var(--white);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .growth-desc {
+            color: var(--white-muted);
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Business Section */
+        .business-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .business-card {
+            background: rgba(20, 20, 20, 0.6);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .business-card:hover {
+            border-color: rgba(0, 214, 143, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .business-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .business-card h3 i {
+            color: var(--emerald);
+        }
+
+        .business-card p {
+            color: var(--white-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Skills Section */
+        .skills-section {
+            background: linear-gradient(180deg, transparent 0%, rgba(27, 67, 50, 0.1) 100%);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .skill-category {
+            background: var(--gradient-card);
+            border-radius: 24px;
+            padding: 2.5rem;
+            border: 1px solid rgba(0, 214, 143, 0.1);
+            text-align: center;
+        }
+
+        .skill-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(0, 214, 143, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .skill-icon i {
+            font-size: 2rem;
+            color: var(--emerald);
+        }
+
+        .skill-category h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+
+        .skill-items {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            font-size: 0.9rem;
+            color: var(--white-muted);
+        }
+
+        .skill-item i {
+            color: var(--emerald);
+            font-size: 0.8rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 80px 5%;
+            background: linear-gradient(180deg, transparent 0%, rgba(0, 214, 143, 0.05) 100%);
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-title {
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .footer-subtitle {
+            color: var(--white-muted);
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .footer-cta {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-links a {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--white-muted);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            background: var(--emerald);
+            color: var(--onyx);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            margin-top: 3rem;
+            color: var(--white-subtle);
+            font-size: 0.85rem;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal {
+            background: var(--onyx-light);
+            border-radius: 24px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            border: 1px solid rgba(0, 214, 143, 0.2);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: var(--white);
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            background: var(--emerald);
+            color: var(--onyx);
+        }
+
+        .modal-header {
+            padding: 3rem 3rem 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-tag {
+            display: inline-block;
+            padding: 6px 14px;
+            background: rgba(0, 214, 143, 0.1);
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--emerald);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-role {
+            color: var(--white-muted);
+            font-size: 1rem;
+        }
+
+        .modal-body {
+            padding: 2rem 3rem 3rem;
+        }
+
+        .modal-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .modal-section h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--emerald);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .modal-section p {
+            color: var(--white-muted);
+            line-height: 1.8;
+        }
+
+        .modal-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            aspect-ratio: 16/9;
+            background: linear-gradient(135deg, rgba(0, 214, 143, 0.1) 0%, rgba(27, 67, 50, 0.2) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .gallery-item i {
+            font-size: 2rem;
+            color: var(--emerald);
+            opacity: 0.5;
+        }
+
+        .modal-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .modal-stat {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(0, 214, 143, 0.05);
+            border-radius: 16px;
+            border: 1px solid rgba(0, 214, 143, 0.1);
+        }
+
+        .modal-stat-value {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--emerald);
+            display: block;
+        }
+
+        .modal-stat-label {
+            font-size: 0.8rem;
+            color: var(--white-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--onyx);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--forest);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--emerald);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 1024px) {
+            .hero-image {
+                display: none;
+            }
+
+            .featured-project {
+                grid-column: span 1;
+                grid-template-columns: 1fr;
+            }
+
+            .featured-visual {
+                height: 200px;
+            }
+
+            .skills-grid, .business-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 5%;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                flex-direction: column;
+                background: rgba(10, 10, 10, 0.98);
+                padding: 2rem;
+                gap: 1.5rem;
+                transform: translateY(-150%);
+                transition: transform 0.3s ease;
+                border-bottom: 1px solid rgba(0, 214, 143, 0.1);
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .menu-toggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+
+            .menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .menu-toggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(5px, -5px);
+            }
+
+            .hero {
+                padding: 100px 5% 60px;
+            }
+
+            .stats-bar {
+                gap: 2rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-header, .modal-body {
+                padding: 2rem;
+            }
+
+            .modal-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+
+        /* Animations on scroll */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="grid-overlay"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo">S.A.S</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#hero">Accueil</a></li>
+            <li><a href="#projets">Projets</a></li>
+            <li><a href="#growth">Croissance</a></li>
+            <li><a href="#business">Business</a></li>
+            <li><a href="#competences">Compétences</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-circle"></i>
+                Disponible pour de nouveaux projets
+            </div>
+            <h1>
+                L'Architecte de <span class="highlight">l'Attention</span> & de la <span class="highlight">Croissance Business</span>.
+            </h1>
+            <p class="hero-subtitle">
+                <strong>Master 2 en Commerce International</strong> | Expert en Stratégie Digitale. Je bâtis des audiences massives et je conçois des solutions innovantes pour les leaders du marché.
+            </p>
+            <div class="hero-cta">
+                <a href="#projets" class="btn btn-primary">
+                    <i class="fas fa-rocket"></i>
+                    Découvrir mes projets
+                </a>
+                <a href="#contact" class="btn btn-secondary">
+                    <i class="fas fa-calendar"></i>
+                    Planifier une rencontre
+                </a>
+            </div>
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-number">1.3M+</span>
+                    <span class="stat-label">Abonnés générés</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">50M+</span>
+                    <span class="stat-label">Vues cumulées</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">5+</span>
+                    <span class="stat-label">Ans d'expérience</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-image"> 
+            <div class="hero-image-frame"></div>
+            <div class="hero-image-placeholder"> <img src="_image (21).png"  width="600" style="margin-top: 40%;" alt="">
+                <i class="fas fa-user-tie"></i>
+                <span>Portrait Professionnel</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projets Institutionnels -->
+    <section id="projets">
+        <div class="section-header animate-on-scroll">
+            <span class="section-tag">Expérience Institutionnelle</span>
+            <h2 class="section-title">Projets à Fort Impact</h2>
+            <p class="section-subtitle">Des collaborations stratégiques avec des leaders du marché africain, alliant innovation technologique et créativité.</p>
+        </div>
+
+        <div class="projects-grid">
+            <!-- SONATEL Project -->
+            <div class="project-card animate-on-scroll">
+                <div class="project-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <span class="project-company">SONATEL</span>
+                <h3 class="project-title">Projet BioEnerFlow</h3>
+                <span class="project-role">Business Developer & Stratège Créatif</span>
+                <p class="project-description">
+                    Humanisation d'une technologie d'IA verte révolutionnaire via la création de <strong>Bionéo</strong>, une mascotte emblématique incarnant l'innovation durable. Un projet alliant tech, écologie et storytelling pour transformer la perception de l'énergie intelligente.
+                </p>
+                <div class="project-metrics">
+                    <div class="metric">
+                        <span class="metric-value">IA Verte</span>
+                        <span class="metric-label">Technologie</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-value">Bionéo</span>
+                        <span class="metric-label">Mascotte créée</span>
+                    </div>
+                </div>
+                <button class="btn-voir-plus" data-modal="sonatel">
+                    Voir plus <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <!-- KHARMEDIA Project -->
+            <div class="project-card animate-on-scroll">
+                <div class="project-icon">
+                    <i class="fas fa-bullhorn"></i>
+                </div>
+                <span class="project-company">KHARMEDIA</span>
+                <h3 class="project-title">Community Management</h3>
+                <span class="project-role">Community Manager & Growth Planner</span>
+                <p class="project-description">
+                    Industrialisation de la production de contenu et explosion de la visibilité sociale. Mise en place de systèmes de création à haute fréquence, optimisation algorithmique et stratégies de viralité maîtrisées.
+                </p>
+                <div class="project-metrics">
+                    <div class="metric">
+                        <span class="metric-value">+300%</span>
+                        <span class="metric-label">Engagement</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-value">Multi-plateforme</span>
+                        <span class="metric-label">Facebook & TikTok</span>
+                    </div>
+                </div>
+                <button class="btn-voir-plus" data-modal="kharmedia">
+                    Voir plus <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Growth Section -->
+    <section class="growth-section" id="growth">
+        <div class="section-header animate-on-scroll">
+            <span class="section-tag">Growth & Exit</span>
+            <h2 class="section-title">La Preuve de Force</h2>
+            <p class="section-subtitle">Créer, scaler et monétiser des actifs digitaux à haute valeur marchande.</p>
+        </div>
+
+        <div class="growth-highlight animate-on-scroll">
+            <div class="growth-number">1,3M</div>
+            <div class="growth-label">Abonnés TikTok</div>
+            <p class="growth-desc">
+                Création, scaling et <strong>cession stratégique</strong> d'un compte TikTok mondialement suivi. La preuve ultime de la capacité à transformer l'attention en actif monnayable.
+            </p>
+            <button class="btn-voir-plus" data-modal="tiktok-exit">
+                Voir les statistiques <i class="fas fa-chart-line"></i>
+            </button>
+        </div>
+
+        <div class="projects-grid">
+            <div class="project-card featured-project animate-on-scroll">
+                <div class="featured-visual">
+                                                <img src="terangavibe.png" width="1140" height="360" controls alt="">
+
+                </div>
+                <div>
+                    <span class="project-company">Réitération Méthodologique</span>
+                    <h3 class="project-title"> Teranga Vibe <svg width="30" height="30" viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
+                <rect width="300" height="600" fill="#00853f"/>
+                <rect x="300" width="300" height="600" fill="#fdef42"/>
+                <rect x="600" width="300" height="600" fill="#e31b23"/>
+                <polygon points="450,210 485,317 598,317 506,383 541,490 450,424 359,490 394,383 302,317 415,317" fill="#00853f"/>
+                </svg>
+                 — 130K Abonnés</h3>
+                    <span class="project-role">Créateur & Growth Strategist</span>
+                    <p class="project-description">
+                        Preuve de méthodologie reproductible : lancement d'un nouveau compte atteignant <strong>130 000 abonnés en quatre semaines</strong>. Une approche scientifique du storytelling et de l'algorithme, validée par les chiffres.
+                    </p>
+                    <div class="project-metrics">
+                        <div class="metric">
+                            <span class="metric-value">130K</span>
+                            <span class="metric-label">Abonnés</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">Rapide</span>
+                            <span class="metric-label">Croissance</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">Storytelling</span>
+                            <span class="metric-label">Stratégie</span>
+                        </div>
+                    </div>
+                    <button class="btn-voir-plus" data-modal="new-media">
+                        Voir plus <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Dev Section -->
+    <section id="business">
+        <div class="section-header animate-on-scroll">
+            <span class="section-tag">Business Development</span>
+            <h2 class="section-title">Rigueur Commerciale & Entrepreneuriat</h2>
+            <p class="section-subtitle">Une expérience terrain solide, de la négociation B2B à la gestion de projets stratégiques.</p>
+        </div>
+
+        <div class="business-grid">
+            <div class="business-card animate-on-scroll">
+                <h3><i class="fas fa-shopping-cart"></i> Ba Import</h3>
+                <p>E-commerce & Social Selling — Gestion complète du tunnel de vente, de l'acquisition à la conversion.</p>
+                <button class="btn-voir-plus" data-modal="ba-import">
+                    Voir plus <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+            <div class="business-card animate-on-scroll">
+                <h3><i class="fas fa-handshake"></i> Ansar</h3>
+                <p>Développement de portefeuille client & Négociation B2B — Création de relations commerciales durables.</p>
+                <button class="btn-voir-plus" data-modal="ansar">
+                    Voir plus <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+            <div class="business-card animate-on-scroll">
+                <h3><i class="fas fa-chart-bar"></i> ANSD</h3>
+                <p>Supervision de terrain et gestion de données stratégiques — Rigueur analytique au service de la décision.</p>
+                <button class="btn-voir-plus" data-modal="ansd">
+                    Voir plus <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Compétences Section -->
+    <section class="skills-section" id="competences">
+        <div class="section-header animate-on-scroll">
+            <span class="section-tag">Tech Stack</span>
+            <h2 class="section-title">Compétences Clés</h2>
+            <p class="section-subtitle">Un arsenal complet pour concevoir, exécuter et scaler des stratégies gagnantes.</p>
+        </div>
+
+        <div class="skills-grid">
+            <div class="skill-category animate-on-scroll">
+                <div class="skill-icon">
+                    <i class="fas fa-chess-king"></i>
+                </div>
+                <h3>Stratégie</h3>
+                <div class="skill-items">
+                    <div class="skill-item">
+                        <i class="fas fa-check"></i>
+                        Master 2 Commerce International
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-check"></i>
+                        Business Plan & Modélisation
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-check"></i>
+                        Analyse de Marché
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-check"></i>
+                        Négociation B2B
+                    </div>
+                </div>
+            </div>
+
+            <div class="skill-category animate-on-scroll">
+                <div class="skill-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <h3>Créatif</h3>
+                <div class="skill-items">
+                    <div class="skill-item">
+                        <i class="fas fa-check"></i>
+                        CapCut Expert
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-check"></i>
+                        Figma
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-check"></i>
+                        Canva Pro
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-check"></i>
+                        AI Storytelling
+                    </div>
+                </div>
+            </div>
+
+            <div class="skill-category animate-on-scroll">
+                <div class="skill-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <h3>Social & Growth</h3>
+                <div class="skill-items">
+                    <div class="skill-item">
+                        <i class="fas fa-check"></i>
+                        Algorithm Mastery
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-check"></i>
+                        Community Management
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-check"></i>
+                        Growth Hacking
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-check"></i>
+                        Content Industrialization
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <h2 class="footer-title">Prêt à transformer votre communication en levier de croissance ?</h2>
+            <p class="footer-subtitle">Discutons de votre projet et explorons ensemble les opportunités de collaboration.</p>
+            <div class="footer-cta">
+                <a href="#" class="btn btn-primary" id="downloadCV">
+                    <i class="fas fa-download"></i>
+                    Télécharger le CV (PDF)
+                </a>
+                <a href="#" class="btn btn-secondary" id="planMeeting">
+                    <i class="fas fa-calendar-check"></i>
+                    Planifier une rencontre
+                </a>
+            </div>
+            <div class="footer-links">
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <p class="copyright">© 2025 Serigne Abdou SALL — Stratège Hybride. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="modal-sonatel">
+        <div class="modal">
+            <button class="modal-close"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <span class="modal-tag">SONATEL</span>
+                <h3 class="modal-title">Projet BioEnerFlow</h3>
+                <p class="modal-role">Business Developer & Stratège Créatif</p>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h4>Le Défi</h4>
+                    <p>Comment humaniser une technologie d'intelligence artificielle complexe dédiée à l'optimisation énergétique verte ? Comment créer un lien émotionnel entre les utilisateurs et une solution technique innovante ?</p>
+                </div>
+                <div class="modal-section">
+                    <h4>La Solution</h4>
+                    <p>Création de <strong>Bionéo</strong>, une mascotte emblématique incarnant les valeurs d'innovation durable. Cette figure charismatique transforme l'abstrait en tangible, rendant l'IA verte accessible et engageante pour tous les publics.</p>
+                </div>
+                <div class="modal-section">
+                    <h4>Galerie</h4>
+                    <div class="modal-gallery">
+                        <div class="gallery-item">
+                        
+                        <video width="640" height="150" controls>
+                    <source src="Untitled video - Made with Clipchamp (28).mp4" type="video/mp4">
+                    </video>
+                        
+                        </div>
+                        <div class="gallery-item">
+
+                            <img src="imagebion.png" width="640" height="150" controls alt="">
+
+                        </div>
+                        <div class="gallery-item">
+
+                            <img src="imagebione.png" width="640" height="150" controls alt="">
+
+
+                        </div>
+                    </div>
+                    <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--white-subtle);">Vidéos d'animation de Bionéo • Interface de l'application • Graphiques de suivi énergétique</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-kharmedia">
+        <div class="modal">
+            <button class="modal-close"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <span class="modal-tag">KHARMEDIA</span>
+                <h3 class="modal-title">Community Management Industrialisé</h3>
+                <p class="modal-role">Community Manager & Growth Planner</p>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h4>La Mission</h4>
+                    <p>Transformer la présence digitale de KHARMEDIA en machine de visibilité dans un délai de 4 mois. Passer d'une approche artisanale à une industrialisation systématique de la production de contenu sur Facebook et TikTok.</p>
+                </div>
+                <div class="modal-section">
+                    <h4>Les Résultats</h4>
+                    <div class="modal-stats">
+                        <div class="modal-stat">
+                            <span class="modal-stat-value">+19M de vues</span>
+                            <span class="modal-stat-label">sur Facebook</span>
+                        </div>
+                        <div class="modal-stat">
+                            <span class="modal-stat-value">90K followers</span>
+                            <span class="modal-stat-label">sur Tiktok</span>
+                        </div>
+                        <div class="modal-stat">
+                            <span class="modal-stat-value">Viral</span>
+                            <span class="modal-stat-label">Posts récurrents</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-section">
+                    <h4>Galerie</h4>
+                    <div class="modal-gallery">
+                        <div class="gallery-item">
+
+                            <img src="imgscreen (1).png" width="640" height="150" controls alt="">
+
+
+                        </div>
+                        <div class="gallery-item">
+
+                            <img src="imgscreen (2).png" width="340" height="150" controls alt="">
+
+
+                        </div>
+                        <div class="gallery-item">
+
+                            <img src="imgscreen (3).png" width="340" height="150" controls alt="">
+
+
+                        </div>
+                    </div>
+                    <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--white-subtle);">Captures d'écran Facebook & TikTok • Exemples de posts viraux • Analytics d'engagement</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-tiktok-exit">
+        <div class="modal">
+            <button class="modal-close"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <span class="modal-tag">EXIT STRATÉGIQUE</span>
+                <h3 class="modal-title">Le Succès à 1,3 Million</h3>
+                <p class="modal-role">Créateur & Owner</p>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h4>La Vision</h4>
+                    <p>Démontrer qu'un compte social media n'est pas qu'un hobby — c'est un <strong>actif digital à haute valeur marchande</strong>. Création from scratch, scaling méthodique, et cession profitable.</p>
+                </div>
+                <div class="modal-section">
+                    <h4>Les Chiffres Clés</h4>
+                    <div class="modal-stats">
+                        <div class="modal-stat">
+                            <span class="modal-stat-value">1.3M</span>
+                            <span class="modal-stat-label">Abonnés</span>
+                        </div>
+                        <div class="modal-stat">
+                            <span class="modal-stat-value">50M+</span>
+                            <span class="modal-stat-label">Vues totales</span>
+                        </div>
+                        <div class="modal-stat">
+                            <span class="modal-stat-value">Exit</span>
+                            <span class="modal-stat-label">Cession réussie</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-section">
+                    <h4>Preuves & Documentation</h4>
+                    <div class="modal-gallery">
+                        <div class="gallery-item"><i class="fas fa-chart-line"></i></div>
+                        <div class="gallery-item"><i class="fas fa-globe"></i></div>
+                        <div class="gallery-item"><i class="fas fa-file-contract"></i></div>
+                    </div>
+                    <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--white-subtle);">Courbe de croissance • Statistiques de vues mondiales • Preuve de la cession</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-new-media">
+        <div class="modal">
+            <button class="modal-close"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <span class="modal-tag">RÉITÉRATION</span>
+                <h3 class="modal-title"> Teranga Vibe <svg width="30" height="30" viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
+                <rect width="300" height="600" fill="#00853f"/>
+                <rect x="300" width="300" height="600" fill="#fdef42"/>
+                <rect x="600" width="300" height="600" fill="#e31b23"/>
+                <polygon points="450,210 485,317 598,317 506,383 541,490 450,424 359,490 394,383 302,317 415,317" fill="#00853f"/>
+                </svg>  — 130K</h3>
+                <p class="modal-role">Créateur & Growth Strategist</p>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h4>La Preuve de Méthodologie</h4>
+                    <p>Un succès n'est pas un hasard s'il est reproductible. Lancement d'un nouveau compte avec une approche scientifique du storytelling et de l'algorithme, atteignant <strong>130 000 abonnés en temps quatre semaines</strong>.</p>
+                </div>
+                <div class="modal-section">
+                    <h4>Performance</h4>
+                    <div class="modal-stats">
+                        <div class="modal-stat">
+                            <span class="modal-stat-value">130K</span>
+                            <span class="modal-stat-label">Abonnés</span>
+                        </div>
+                        <div class="modal-stat">
+                            <span class="modal-stat-value">Rapide</span>
+                            <span class="modal-stat-label">Croissance</span>
+                        </div>
+                        <div class="modal-stat">
+                            <span class="modal-stat-value">Élevée</span>
+                            <span class="modal-stat-label">Rétention</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-section">
+                    <h4>Contenu</h4>
+                    <div class="modal-gallery">
+                        <div class="gallery-item">
+
+                                                        <img src="tiktok (1).png" width="640" height="210" controls alt="">
+                        
+                        
+                        </div>
+                        <div class="gallery-item">
+
+
+                            <img src="tiktok (2).png" width="640" height="210" controls alt="">
+
+
+                        </div>
+                    </div>
+                    <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--white-subtle);">Extraits des séries de storytelling • Analytics de rétention d'audience</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-ba-import">
+        <div class="modal">
+            <button class="modal-close"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <span class="modal-tag">E-COMMERCE</span>
+                <h3 class="modal-title">Ba Import</h3>
+                <p class="modal-role">E-commerce & Social Selling Manager</p>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h4>Scope</h4>
+                    <p>Gestion complète du tunnel de vente e-commerce : de l'acquisition client via les réseaux sociaux jusqu'à la conversion et la fidélisation. Optimisation des parcours d'achat et maximisation du panier moyen.</p>
+                </div>
+                <div class="modal-section">
+                    <h4>Galerie</h4>
+                    <div class="modal-gallery">
+                        <div class="gallery-item"><i class="fas fa-funnel-dollar"></i></div>
+                        <div class="gallery-item"><i class="fas fa-chart-pie"></i></div>
+                    </div>
+                    <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--white-subtle);">Tableaux de bord • Rapports de performance</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-ansar">
+        <div class="modal">
+            <button class="modal-close"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <span class="modal-tag">B2B</span>
+                <h3 class="modal-title">Ansar</h3>
+                <p class="modal-role">Business Developer</p>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h4>Mission</h4>
+                    <p>Développement et structuration d'un portefeuille client B2B. Négociation de contrats stratégiques et création de relations commerciales durables avec des partenaires clés.</p>
+                </div>
+                <div class="modal-section">
+                    <h4>Compétences Mobilisées</h4>
+                    <div class="modal-stats">
+                        <div class="modal-stat">
+                            <span class="modal-stat-value"><i class="fas fa-handshake" style="font-size: 1.5rem;"></i></span>
+                            <span class="modal-stat-label">Négociation</span>
+                        </div>
+                        <div class="modal-stat">
+                            <span class="modal-stat-value"><i class="fas fa-users" style="font-size: 1.5rem;"></i></span>
+                            <span class="modal-stat-label">Portefeuille</span>
+                        </div>
+                        <div class="modal-stat">
+                            <span class="modal-stat-value"><i class="fas fa-chart-line" style="font-size: 1.5rem;"></i></span>
+                            <span class="modal-stat-label">Croissance</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-ansd">
+        <div class="modal">
+            <button class="modal-close"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <span class="modal-tag">DATA & TERRAIN</span>
+                <h3 class="modal-title">ANSD</h3>
+                <p class="modal-role">Superviseur de Terrain</p>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h4>Responsabilités</h4>
+                    <p>Supervision d'équipes de collecte de données sur le terrain. Gestion de données stratégiques et contrôle qualité. Une expérience qui allie rigueur analytique et leadership opérationnel.</p>
+                </div>
+                <div class="modal-section">
+                    <h4>Galerie</h4>
+                    <div class="modal-gallery">
+                        <div class="gallery-item"><i class="fas fa-map-marked-alt"></i></div>
+                        <div class="gallery-item"><i class="fas fa-database"></i></div>
+                        <div class="gallery-item"><i class="fas fa-clipboard-check"></i></div>
+                    </div>
+                    <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--white-subtle);">Photos de terrain • Tableaux de suivi • Rapports de performance</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Alert Modal -->
+    <div class="modal-overlay" id="modal-alert">
+        <div class="modal" style="max-width: 500px;">
+            <button class="modal-close"><i class="fas fa-times"></i></button>
+            <div class="modal-body" style="text-align: center; padding: 3rem;">
+                <div class="skill-icon" style="margin: 0 auto 1.5rem;">
+                    <i class="fas fa-info-circle" id="alert-icon"></i>
+                </div>
+                <h3 class="modal-title" style="margin-bottom: 1rem;" id="alert-title">Information</h3>
+                <p style="color: var(--white-muted);" id="alert-message">Message ici</p>
+                <button class="btn btn-primary" style="margin-top: 2rem;" onclick="closeAlertModal()">
+                    Compris
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu on link click
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Animate on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Modal functionality
+        const modals = document.querySelectorAll('.modal-overlay');
+        const voirPlusBtns = document.querySelectorAll('.btn-voir-plus');
+
+        voirPlusBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const modalId = btn.getAttribute('data-modal');
+                const modal = document.getElementById('modal-' + modalId);
+                if (modal) {
+                    modal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }
+            });
+        });
+
+        modals.forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal || e.target.closest('.modal-close')) {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                modals.forEach(modal => {
+                    modal.classList.remove('active');
+                });
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Custom Alert Modal
+        function showAlertModal(title, message, icon = 'fa-info-circle') {
+            document.getElementById('alert-title').textContent = title;
+            document.getElementById('alert-message').textContent = message;
+            document.getElementById('alert-icon').className = 'fas ' + icon;
+            document.getElementById('modal-alert').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAlertModal() {
+            document.getElementById('modal-alert').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // CTA buttons with custom modals instead of alert()
+        document.getElementById('downloadCV').addEventListener('click', (e) => {
+            e.preventDefault();
+            showAlertModal(
+                'Téléchargement du CV',
+                'Le CV de Serigne Abdou SALL sera bientôt disponible au téléchargement. Revenez prochainement !',
+                'fa-file-pdf'
+            );
+        });
+
+        document.getElementById('planMeeting').addEventListener('click', (e) => {
+            e.preventDefault();
+            showAlertModal(
+                'Planifier une rencontre',
+                'Contactez Serigne Abdou SALL via LinkedIn ou par email pour organiser un rendez-vous.',
+                'fa-calendar-check'
+            );
+        });
+
+        // Animated counter for stats
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target >= 1000000
+                        ? (target / 1000000).toFixed(1) + 'M+'
+                        : target >= 1000
+                            ? Math.round(target / 1000) + 'K+'
+                            : target + '+';
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.round(start).toLocaleString();
+                }
+            }, 16);
+        }
+
+        // Trigger counter animation when stats are visible
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = entry.target.querySelectorAll('.stat-number');
+                    statNumbers.forEach((stat, index) => {
+                        const values = [1300000, 50000000, 5];
+                        setTimeout(() => {
+                            animateCounter(stat, values[index]);
+                        }, index * 200);
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsBar = document.querySelector('.stats-bar');
+        if (statsBar) {
+            statsObserver.observe(statsBar);
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
